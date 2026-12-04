@@ -90,22 +90,24 @@ export function ScrubVideo() {
           'linear-gradient(to bottom, #c8030a 0%, #db030f 25%, #e80510 50%, #f00b14 75%, #ef0a15 100%)',
       }}
     >
-      <video
-        ref={videoRef}
-        src={VIDEO_URL}
-        muted
-        playsInline
-        preload="auto"
-        onSeeked={handleSeeked}
-        onLoadedMetadata={handleLoadedMetadata}
-        className="absolute top-0 h-full w-auto max-w-none left-1/2 -translate-x-1/2 md:left-[70%]"
-        style={{
-          maskImage:
-            'linear-gradient(to right, transparent 0%, black 22%, black 88%, transparent 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to right, transparent 0%, black 22%, black 88%, transparent 100%)',
-        }}
-      />
+      <div className="mobile-portrait-mask absolute inset-x-0 top-[5vh] h-[min(65vh,130vw)] max-md:landscape:inset-0 max-md:landscape:h-full md:inset-0 md:h-full">
+        <video
+          ref={videoRef}
+          src={VIDEO_URL}
+          muted
+          playsInline
+          preload="auto"
+          onSeeked={handleSeeked}
+          onLoadedMetadata={handleLoadedMetadata}
+          className="absolute top-0 h-full w-auto max-w-none left-1/2 -translate-x-1/2 md:left-[70%]"
+          style={{
+            maskImage:
+              'linear-gradient(to right, transparent 0%, black 22%, black 88%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to right, transparent 0%, black 22%, black 88%, transparent 100%)',
+          }}
+        />
+      </div>
     </div>
   );
 }
